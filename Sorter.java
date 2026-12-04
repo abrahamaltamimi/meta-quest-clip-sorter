@@ -1,3 +1,6 @@
+//Sorter.java
+
+/* Not made with ai btw :) */
 import java.util.Scanner;
 import java.io.File;
 
