@@ -53,7 +53,7 @@ public class Sorter
             }
             System.out.println("Finished.");
         } else {
-            System.out.println("There are no files in this folder.");
+            System.out.println("There are no files in this folder, or no user permission has been granted.");
         }
 
     }
