@@ -46,15 +46,15 @@ public class Sorter
         if (userPermission) {
             System.out.println("Proceeding...");
         } else {
-            System.out.println("Cancelling, some actions like the end folder creation if not already existing will still happen but none of your files should be modified.");
+            System.out.println("Cancelling, some basic actions like initializing some variables will happen but no files should be modified.");
         }
 
         //Makes the directory if it doesn't already it exists.
-        if (!(endFolder.exists())) {
+        if (!(endFolder.exists()) && userPermission) {
             endFolder.mkdir();
         }
 
-        //Basic initialization for some vars before used in the for statement and also saves all the files into an array of Files.
+        //Basic initialization for some vars before used in the for statement and also saves all the file names into an array of Files.
         File[] clips = initialFolder.listFiles();
         String gameName;
         File destFile;
@@ -75,8 +75,12 @@ public class Sorter
 
             }
             System.out.println("Finished.");
+        } else if (!userPermission) {
+            System.out.println("No user permission was granted.");
+        } else if (clips == null) {
+            System.out.println("There are no files in this folder.");
         } else {
-            System.out.println("There are no files in this folder, or no user permission has been granted.");
+            System.out.println("Unknown error. Please make an issue at the github page.");
         }
 
         System.out.println("Thank you for using my program! I hope it could be of great use to you.");
